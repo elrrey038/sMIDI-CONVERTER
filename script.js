@@ -8,6 +8,12 @@ const infoButton = document.getElementById("infoButton");
 const aboutModal = document.getElementById("aboutModal");
 const closeAbout = document.getElementById("closeAbout");
 const convertButton = document.getElementById("convertButton");
+const txtPreview = document.getElementById("txtPreview");
+const resultSection = document.getElementById("resultSection");
+const downloadButton = document.getElementById("downloadButton");
+
+let generatedText = "";
+let generatedFilename = "";
 
 let selectedMidi = null;
 let midiData = null;
@@ -60,6 +66,27 @@ aboutModal.addEventListener("click", (event) => {
   if (event.target === aboutModal) {
     aboutModal.hidden = true;
   }
+});
+
+// Download generated TXT
+downloadButton.addEventListener("click", () => {
+  if (!generatedText) return;
+
+  const blob = new Blob(
+    [generatedText],
+    { type: "text/plain;charset=utf-8" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = generatedFilename;
+  link.click();
+
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 1000);
 });
 
 // Convert MIDI to TXT
@@ -128,26 +155,21 @@ convertButton.addEventListener("click", () => {
       }
     }
 
-    // Create TXT file
-    const txtContent = output.join("\n");
+  // Display generated TXT
+generatedText = output.join("\n");
+generatedFilename = customName + ".txt";
 
-    const blob = new Blob(
-      [txtContent],
-      { type: "text/plain;charset=utf-8" }
-    );
+txtPreview.textContent = generatedText;
+resultSection.hidden = false;
 
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
+// Temporary button message
+convertButton.textContent = "generated! check below";
 
-    link.href = url;
-    link.download = customName + ".txt";
-    link.click();
+setTimeout(() => {
+  convertButton.textContent = "CONVERT TO TXT";
+}, 2000);
 
-    setTimeout(() => {
-  URL.revokeObjectURL(url);
-}, 1000);
-
-    status.textContent = "TXT exported successfully!";
+status.textContent = "TXT generated successfully!";
 
   } catch (error) {
     status.textContent = "Conversion failed.";
