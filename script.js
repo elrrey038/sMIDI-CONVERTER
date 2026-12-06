@@ -143,7 +143,9 @@ convertButton.addEventListener("click", () => {
     link.download = customName + ".txt";
     link.click();
 
-    URL.revokeObjectURL(url);
+    setTimeout(() => {
+  URL.revokeObjectURL(url);
+}, 1000);
 
     status.textContent = "TXT exported successfully!";
 
