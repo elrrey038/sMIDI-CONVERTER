@@ -317,3 +317,54 @@ button {
     padding: 19px;
   }
 }
+.result-section {
+  margin-top: 25px;
+  padding: 18px;
+  background: #171727;
+  border: 1px solid #514477;
+  border-radius: 12px;
+}
+
+#resultSection[hidden] {
+  display: none;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.result-header h2 {
+  margin: 0;
+}
+
+#downloadButton {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 10px;
+  background: #7652c8;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#downloadButton:hover {
+  background: #9672ed;
+  transform: scale(1.08);
+}
+
+#txtPreview {
+  max-height: 350px;
+  overflow: auto;
+  white-space: pre;
+  padding: 14px;
+  background: #10101b;
+  color: #d5caff;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: left;
+}
