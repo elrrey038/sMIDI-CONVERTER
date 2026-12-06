@@ -12,7 +12,7 @@ const convertButton = document.getElementById("convertButton");
 let selectedMidi = null;
 let midiData = null;
 
-// Select MIDI file
+// Select MIDI
 midiInput.addEventListener("change", async () => {
   selectedMidi = midiInput.files[0] || null;
   midiData = null;
@@ -25,22 +25,24 @@ midiInput.addEventListener("change", async () => {
     return;
   }
 
-  const originalName = selectedMidi.name.replace(/\.(mid|midi)$/i, "");
-
-  fileName.textContent = selectedMidi.name;
-  midiName.value = originalName;
+  midiName.value = selectedMidi.name.replace(/\.(mid|midi)$/i, "");
   midiName.disabled = false;
+  fileName.textContent = selectedMidi.name;
 
   status.textContent = "Reading MIDI...";
 
   try {
+    if (typeof Midi === "undefined") {
+      throw new Error("MIDI library not loaded");
+    }
+
     const buffer = await selectedMidi.arrayBuffer();
-    midiData = new Midi.Midi(buffer);
+    midiData = new Midi(buffer);
 
     status.textContent = "MIDI loaded successfully!";
   } catch (error) {
     midiData = null;
-    status.textContent = "Could not read this MIDI file.";
+    status.textContent = "Could not read MIDI file.";
     console.error(error);
   }
 });
@@ -60,46 +62,98 @@ aboutModal.addEventListener("click", (event) => {
   }
 });
 
-// Convert button (information preview for now)
+// Convert MIDI to TXT
 convertButton.addEventListener("click", () => {
   if (!midiData) {
     status.textContent = "Please select a valid MIDI file!";
     return;
   }
 
-  if (!midiName.value.trim()) {
+  const customName = midiName.value.trim();
+
+  if (!customName) {
     status.textContent = "Please enter a MIDI name!";
     midiName.focus();
     return;
   }
 
-  const totalTracks = midiData.tracks.length;
+  try {
+    const tracks = midiData.tracks;
 
-  const totalNotes = midiData.tracks.reduce(
-    (total, track) => total + track.notes.length,
-    0
-  );
+    const totalTracks = tracks.length;
 
-  const duration = midiData.duration;
-  const ticksPerBeat = midiData.header.ppq;
+    const totalNotes = tracks.reduce(
+      (sum, track) => sum + track.notes.length, 0
+    );
 
-  const tempos = midiData.header.tempos;
-  const bpm = tempos.length > 0 ? tempos[0].bpm : 120;
+    const duration = midiData.duration;
+    const ticksPerBeat = midiData.header.ppq;
 
-  status.textContent =
-    `Loaded: ${totalTracks} tracks, ${totalNotes} notes, ${bpm} BPM`;
+    const tempos = midiData.header.tempos;
+    const bpm = tempos.length > 0 ? tempos[0].bpm : 120;
 
-  console.log({
-    name: midiName.value.trim(),
-    bpm,
-    totalTracks,
-    totalNotes,
-    duration,
-    ticksPerBeat
-  });
+    // TXT header
+    const output = [
+      customName,
+      bpm,
+      totalTracks,
+      totalNotes,
+      duration.toFixed(3),
+      ticksPerBeat
+    ];
+
+    // Note data
+    for (const track of tracks) {
+      const instrument = track.instrument.number;
+      const channel = track.channel + 1;
+
+      for (const note of track.notes) {
+        const start = note.time;
+        const long = note.duration;
+        const velocity = Math.round(note.velocity * 127);
+
+        const pan = 0;
+        const color = 0;
+
+        output.push([
+          note.midi,
+          start.toFixed(3),
+          long.toFixed(3),
+          velocity,
+          instrument,
+          channel,
+          pan,
+          color
+        ].join(" "));
+      }
+    }
+
+    // Create TXT file
+    const txtContent = output.join("\n");
+
+    const blob = new Blob(
+      [txtContent],
+      { type: "text/plain;charset=utf-8" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = customName + ".txt";
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+    status.textContent = "TXT exported successfully!";
+
+  } catch (error) {
+    status.textContent = "Conversion failed.";
+    console.error(error);
+  }
 });
 
-// Close About with Escape
+// Close About
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     aboutModal.hidden = true;
