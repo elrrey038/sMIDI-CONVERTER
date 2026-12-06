@@ -1,1 +1,95 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sMIDI CONVERTER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>sMIDI CONVERTER</h1>
+    <button id="infoButton" title="About / Info">ⓘ</button>
+  </header>
+
+  <main>
+    <section class="upload-section">
+      <h2>Select MIDI file</h2>
+      <input type="file" id="midiFile" accept=".mid,.midi">
+      <p id="fileName">No file selected</p>
+    </section>
+
+    <section class="options-section">
+      <h2>Conversion options</h2>
+
+      <label>
+        <input type="checkbox" id="includeEvents">
+        Include MIDI events
+      </label>
+
+      <label>
+        <input type="checkbox" id="pianoOnly">
+        Piano only
+      </label>
+
+      <label>
+        <input type="checkbox" id="noteColors" checked>
+        Include note colors
+      </label>
+
+      <label>
+        <input type="checkbox" id="allTracks" checked>
+        Include all tracks
+      </label>
+
+      <label>
+        <input type="checkbox" id="removeEmpty">
+        Remove empty tracks
+      </label>
+
+      <label>
+        <input type="checkbox" id="mergeTracks">
+        Merge tracks
+      </label>
+
+      <label>
+        <input type="checkbox" id="ignorePercussion">
+        Ignore percussion
+      </label>
+
+      <label>
+        <input type="checkbox" id="preserveTempo" checked>
+        Preserve original tempo
+      </label>
+
+      <label>
+        <input type="checkbox" id="programChanges">
+        Include program changes
+      </label>
+
+      <label>
+        <input type="checkbox" id="individualTracks">
+        Export individual tracks
+      </label>
+    </section>
+
+    <button id="convertButton">CONVERT TO TXT</button>
+
+    <p id="status">Waiting for MIDI file...</p>
+  </main>
+
+  <div id="aboutModal" hidden>
+    <div class="about-content">
+      <button id="closeAbout">✕</button>
+      <h2>About / Info</h2>
+      <p>This is a MIDI converter for a Scratch project.</p>
+      <p>Link: [link]</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
