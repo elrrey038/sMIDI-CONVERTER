@@ -85,7 +85,14 @@
       </label>
     </section>
 
-    <button id="convertButton">CONVERT TO TXT</button>
+   <section id="resultSection" class="result-section" hidden>
+  <div class="result-header">
+    <h2>Generated TXT</h2>
+    <button id="downloadButton" title="Download TXT">↓</button>
+  </div>
+
+  <pre id="txtPreview"></pre>
+</section>
 
     <p id="status">Waiting for MIDI file...</p>
   </main>
