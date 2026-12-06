@@ -17,8 +17,18 @@
   <main>
     <section class="upload-section">
       <h2>Select MIDI file</h2>
+
       <input type="file" id="midiFile" accept=".mid,.midi">
+
       <p id="fileName">No file selected</p>
+
+      <label for="midiName">MIDI NAME</label>
+      <input
+        type="text"
+        id="midiName"
+        placeholder="Enter MIDI name..."
+        disabled
+      >
     </section>
 
     <section class="options-section">
@@ -92,4 +102,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-
