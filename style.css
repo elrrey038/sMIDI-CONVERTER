@@ -1,0 +1,150 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #111318;
+  color: #f1f1f1;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background: #1b1e26;
+  border-bottom: 1px solid #343844;
+}
+
+header h1 {
+  font-size: 23px;
+  letter-spacing: 1px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-weight: bold;
+}
+
+#infoButton {
+  background: transparent;
+  color: white;
+  font-size: 25px;
+  padding: 5px 10px;
+}
+
+main {
+  width: min(90%, 650px);
+  margin: 35px auto;
+}
+
+section {
+  background: #1b1e26;
+  border: 1px solid #343844;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+
+input[type="file"] {
+  max-width: 100%;
+  margin: 10px 0;
+}
+
+#fileName, #status {
+  color: #aeb4c2;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.options-section label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #8b75ff;
+}
+
+#convertButton {
+  width: 100%;
+  background: #7862ed;
+  color: white;
+  font-size: 15px;
+  padding: 16px;
+}
+
+#convertButton:hover {
+  background: #917fff;
+}
+
+#status {
+  text-align: center;
+}
+
+#aboutModal {
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#aboutModal[hidden] {
+  display: none;
+}
+
+.about-content {
+  background: #1b1e26;
+  border: 1px solid #343844;
+  border-radius: 12px;
+  padding: 25px;
+  width: min(100%, 400px);
+}
+
+.about-content h2 {
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  margin: 12px 0;
+  color: #c5c9d3;
+}
+
+#closeAbout {
+  float: right;
+  background: transparent;
+  color: white;
+  font-size: 18px;
+  padding: 0;
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 19px;
+  }
+
+  main {
+    margin: 20px auto;
+  }
+}
