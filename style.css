@@ -1,175 +1,112 @@
 
-/* =========================
-   GENERAL
-========================= */
-
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
+  margin: 0;
+  padding: 25px;
+  background: #10121c;
+  color: #e8e9f2;
   font-family: Arial, sans-serif;
-  background: #10121a;
-  color: #f1f2f8;
-  min-height: 100vh;
 }
-
-/* =========================
-   HEADER
-========================= */
 
 header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 20px 25px;
-  background: #191c28;
-  border-bottom: 1px solid #303449;
-  box-shadow: 0 4px 15px #0004;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
 }
 
 header h1 {
-  font-size: 23px;
-  letter-spacing: 1px;
+  margin: 0;
+  color: #b8aaff;
+  font-size: 28px;
 }
 
-#infoButton {
-  background: #292e40;
-  color: #c9c1ff;
-  border: 1px solid #444b65;
-  border-radius: 50%;
-  width: 38px;
-  height: 38px;
-  font-size: 21px;
-  padding: 0;
-  transition: 0.2s;
-}
-
-#infoButton:hover {
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 10px 16px;
   background: #7862ed;
   color: white;
-  transform: rotate(15deg);
-}
-
-/* =========================
-   MAIN
-========================= */
-
-main {
-  width: min(90%, 650px);
-  margin: 40px auto;
-}
-
-/* =========================
-   SECTIONS
-========================= */
-
-section {
-  background: #191c28;
-  border: 1px solid #303449;
-  border-radius: 14px;
-  padding: 24px;
-  margin-bottom: 22px;
-  box-shadow: 0 6px 20px #0003;
-}
-
-h2 {
-  font-size: 19px;
-  margin-bottom: 20px;
-  color: #dedaff;
-}
-
-/* =========================
-   FILE INPUT
-========================= */
-
-input[type="file"] {
-  display: block;
-  max-width: 100%;
-  margin: 12px 0;
-  color: #b9bed0;
-}
-
-input[type="file"]::file-selector-button {
-  background: #30354a;
-  color: white;
-  border: 1px solid #505875;
-  border-radius: 7px;
-  padding: 9px 13px;
-  margin-right: 10px;
+  font-weight: bold;
   cursor: pointer;
   transition: 0.2s;
 }
 
-input[type="file"]::file-selector-button:hover {
-  background: #414966;
+button:hover {
+  background: #9583ff;
+  transform: translateY(-1px);
+}
+
+#infoButton {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  background: #292e40;
+  border: 1px solid #655b9b;
+  color: #c9c1ff;
+  font-size: 17px;
+}
+
+main {
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+
+section {
+  margin-bottom: 22px;
+  padding: 20px;
+  border: 1px solid #303449;
+  border-radius: 12px;
+  background: #191c29;
+}
+
+h2 {
+  margin-top: 0;
+  color: #b8aaff;
+  font-size: 20px;
+}
+
+h3 {
+  margin: 20px 0 8px;
+  color: #aaa0e8;
+  font-size: 15px;
+}
+
+label {
+  display: block;
+  margin: 10px 0;
+  color: #d2d5e2;
+}
+
+input[type="file"],
+input[type="text"] {
+  width: 100%;
+  margin: 8px 0;
+  padding: 11px;
+  border: 1px solid #3b4058;
+  border-radius: 7px;
+  background: #111420;
+  color: white;
+}
+
+input[type="text"]:disabled {
+  opacity: 0.55;
 }
 
 #fileName {
-  color: #aeb4c8;
+  color: #a5a8bd;
   font-size: 13px;
-  margin: 12px 0 20px;
-  overflow-wrap: anywhere;
 }
 
 /* =========================
-   MIDI NAME
+   CONVERSION OPTIONS
 ========================= */
-
-#midiName {
-  display: block;
-  width: 100%;
-  background: #10131e;
-  border: 1px solid #414861;
-  border-radius: 8px;
-  padding: 12px;
-  color: white;
-  outline: none;
-  font-size: 14px;
-  transition: 0.2s;
-}
-
-label[for="midiName"] {
-  display: block;
-  font-size: 12px;
-  font-weight: bold;
-  color: #aaa4d9;
-  letter-spacing: 1px;
-  margin-bottom: 9px;
-}
-
-#midiName:focus {
-  border-color: #927fff;
-  box-shadow: 0 0 0 3px #7862ed33;
-}
-
-#midiName:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-/* =========================
-   OPTIONS
-========================= */
-
-.option-category {
-  margin-bottom: 25px;
-}
-
-.option-category:last-child {
-  margin-bottom: 0;
-}
-
-.option-category h3 {
-  color: #aaa4d9;
-  font-size: 14px;
-  letter-spacing: 1px;
-  margin-bottom: 12px;
-  padding-bottom: 9px;
-  border-bottom: 1px solid #303449;
-}
 
 .option-list {
   display: flex;
@@ -209,18 +146,16 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 
-/* OPTION INFO BUTTON */
-
 .option-info {
   flex-shrink: 0;
   width: 25px;
   height: 25px;
+  padding: 0;
   border-radius: 50%;
   border: 1px solid #555078;
   background: #292e40;
   color: #c9c1ff;
   font-size: 14px;
-  padding: 0;
   cursor: pointer;
   transition: 0.2s;
 }
@@ -233,39 +168,14 @@ input[type="checkbox"] {
 }
 
 /* =========================
-   BUTTONS
+   CONVERT BUTTON
 ========================= */
-
-button {
-  cursor: pointer;
-  font-weight: bold;
-  transition:
-    background 0.2s,
-    transform 0.2s,
-    box-shadow 0.2s;
-}
 
 #convertButton {
   width: 100%;
-  padding: 16px;
-  background: linear-gradient(135deg, #7862ed, #5944c5);
-  color: white;
-  border: 1px solid #9888ff;
-  border-radius: 10px;
+  padding: 15px;
   font-size: 15px;
   letter-spacing: 1px;
-  box-shadow: 0 4px 15px #7862ed44;
-}
-
-#convertButton:hover {
-  background: linear-gradient(135deg, #927fff, #7059e5);
-  box-shadow: 0 6px 22px #7862ed66;
-  transform: translateY(-2px);
-}
-
-#convertButton:active {
-  transform: translateY(1px);
-  box-shadow: 0 2px 8px #7862ed44;
 }
 
 /* =========================
@@ -273,25 +183,45 @@ button {
 ========================= */
 
 #status {
+  margin: 15px 0;
+  color: #aaa8c7;
   text-align: center;
-  color: #aeb4c8;
-  font-size: 13px;
-  margin-top: 17px;
+  font-size: 14px;
 }
 
 /* =========================
-   ABOUT / INFO
+   GENERATED TXT
+========================= */
+
+#resultSection pre {
+  max-height: 350px;
+  overflow: auto;
+  padding: 15px;
+  border-radius: 8px;
+  background: #0c0e17;
+  color: #c7c9d8;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+
+#downloadButton {
+  width: 100%;
+}
+
+/* =========================
+   ABOUT MODAL
 ========================= */
 
 #aboutModal {
   position: fixed;
   inset: 0;
-  background: #080912cc;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  z-index: 10;
+  background: #080912cc;
   backdrop-filter: blur(5px);
 }
 
@@ -299,129 +229,78 @@ button {
   display: none;
 }
 
-.about-content {
-  background: #1b1e2b;
-  border: 1px solid #454b69;
-  border-radius: 15px;
-  padding: 26px;
-  width: min(100%, 400px);
-  box-shadow: 0 15px 50px #0008;
-  animation: appear 0.2s ease;
-}
-
-.about-content h2 {
-  margin-bottom: 22px;
-}
-
-.about-content p {
-  margin: 13px 0;
-  color: #c5c9d8;
-  font-size: 14px;
-}
-
-#closeAbout {
-  float: right;
-  background: #30354a;
-  color: white;
-  border: 1px solid #505875;
-  border-radius: 7px;
-  padding: 6px 10px;
-}
-
-#closeAbout:hover {
-  background: #a34458;
-}
-
 /* =========================
-   RESULT PREVIEW
+   OPTION INFO MODAL
 ========================= */
 
-.result-section {
-  margin-top: 25px;
-  padding: 18px;
-  background: #171727;
-  border: 1px solid #514477;
-  border-radius: 12px;
+#optionInfoModal {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #080912cc;
+  backdrop-filter: blur(5px);
 }
 
-#resultSection[hidden] {
+#optionInfoModal[hidden] {
   display: none;
 }
 
-.result-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.result-header h2 {
-  margin: 0;
-}
-
-#downloadButton {
-  width: 42px;
-  height: 42px;
-  border: none;
-  border-radius: 10px;
-  background: #7652c8;
-  color: white;
-  font-size: 25px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-#downloadButton:hover {
-  background: #9672ed;
-  transform: scale(1.08);
-}
-
-#txtPreview {
-  max-height: 350px;
-  overflow: auto;
-  white-space: pre;
-  padding: 14px;
-  background: #10101b;
-  color: #d5caff;
-  border-radius: 8px;
-  font-size: 13px;
-  text-align: left;
-}
-
 /* =========================
-   ANIMATIONS
+   SHARED MODAL CONTENT
 ========================= */
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.97);
-  }
+.about-content {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 25px;
+  border: 1px solid #45415f;
+  border-radius: 13px;
+  background: #191c29;
+  box-shadow: 0 10px 40px #0008;
+}
 
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.about-content h2 {
+  padding-right: 30px;
+}
+
+.about-content p {
+  color: #c4c6d4;
+  line-height: 1.6;
+}
+
+#closeAbout,
+#closeOptionInfo {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 6px;
+  background: #292e40;
+  color: #d9d6eb;
+  font-size: 16px;
 }
 
 /* =========================
    MOBILE
 ========================= */
 
-@media (max-width: 480px) {
-  header {
-    padding: 16px;
+@media (max-width: 500px) {
+  body {
+    padding: 15px;
   }
 
   header h1 {
-    font-size: 19px;
-  }
-
-  main {
-    margin: 24px auto;
+    font-size: 23px;
   }
 
   section {
-    padding: 19px;
+    padding: 15px;
   }
 }
