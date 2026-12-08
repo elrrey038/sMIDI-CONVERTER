@@ -121,6 +121,14 @@ input[type="file"]::file-selector-button:hover {
 #midiName {
   display: block;
   width: 100%;
+  background: #10131e;
+  border: 1px solid #414861;
+  border-radius: 8px;
+  padding: 12px;
+  color: white;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
 }
 
 label[for="midiName"] {
@@ -130,17 +138,6 @@ label[for="midiName"] {
   color: #aaa4d9;
   letter-spacing: 1px;
   margin-bottom: 9px;
-}
-
-#midiName {
-  background: #10131e;
-  border: 1px solid #414861;
-  border-radius: 8px;
-  padding: 12px;
-  color: white;
-  outline: none;
-  font-size: 14px;
-  transition: 0.2s;
 }
 
 #midiName:focus {
@@ -177,7 +174,7 @@ label[for="midiName"] {
 .option-list {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 3px;
 }
 
 .option-list label {
@@ -186,7 +183,7 @@ label[for="midiName"] {
   gap: 11px;
   width: 100%;
   min-height: 42px;
-  padding: 9px 12px;
+  padding: 8px 10px;
   margin: 0;
   border-radius: 7px;
   cursor: pointer;
@@ -200,12 +197,39 @@ label[for="midiName"] {
   color: white;
 }
 
+.option-list label span {
+  flex: 1;
+}
+
 input[type="checkbox"] {
   flex-shrink: 0;
   width: 17px;
   height: 17px;
   accent-color: #8975ff;
   cursor: pointer;
+}
+
+/* OPTION INFO BUTTON */
+
+.option-info {
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 1px solid #555078;
+  background: #292e40;
+  color: #c9c1ff;
+  font-size: 14px;
+  padding: 0;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.option-info:hover {
+  background: #7862ed;
+  color: white;
+  border-color: #9888ff;
+  transform: scale(1.1);
 }
 
 /* =========================
@@ -401,4 +425,3 @@ button {
     padding: 19px;
   }
 }
-
