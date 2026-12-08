@@ -11,144 +11,141 @@
 
   <header>
     <h1>sMIDI CONVERTER</h1>
-    <button id="infoButton" title="About / Info">ⓘ</button>
+    <button id="infoButton" type="button">ⓘ</button>
   </header>
 
   <main>
-    <section class="upload-section">
-      <h2>Select MIDI file</h2>
+    <section>
+      <h2>MIDI File</h2>
+
       <input type="file" id="midiFile" accept=".mid,.midi">
+
       <p id="fileName">No file selected</p>
 
-      <label for="midiName">MIDI NAME</label>
-      <input type="text" id="midiName" placeholder="Enter MIDI name..." disabled>
+      <label for="midiName">MIDI Name</label>
+      <input type="text" id="midiName" disabled>
     </section>
 
-    <section class="options-section">
+    <section>
       <h2>Conversion Options</h2>
 
-      <div class="option-category">
-        <h3>🎵 Notes</h3>
-        <div class="option-list">
-          <label>
-            <input type="checkbox" id="pianoOnly">
-            <span>Piano only</span>
-            <button type="button" class="option-info" data-info="Only include piano notes in the exported TXT.">ⓘ</button>
-          </label>
+      <h3>Notes</h3>
+      <div class="option-list">
+        <label>
+          <input type="checkbox" id="pianoOnly">
+          <span>Piano only</span>
+          <button type="button" class="option-info" data-info="Only include piano notes in the exported TXT.">ⓘ</button>
+        </label>
 
-          <label>
-            <input type="checkbox" id="noteColors" checked>
-            <span>Include note colors</span>
-            <button type="button" class="option-info" data-info="Include color information for each note.">ⓘ</button>
-          </label>
+        <label>
+          <input type="checkbox" id="noteColors" checked>
+          <span>Note colors</span>
+          <button type="button" class="option-info" data-info="Include color information for each note.">ⓘ</button>
+        </label>
 
-          <label>
-            <input type="checkbox" id="fakeNotes">
-            <span>Include Fake Notes</span>
-            <button type="button" class="option-info" data-info="Include visual-only notes that do not produce sound.">ⓘ</button>
-          </label>
-        </div>
+        <label>
+          <input type="checkbox" id="fakeNotes">
+          <span>Include Fake Notes</span>
+          <button type="button" class="option-info" data-info="Include visual-only notes that do not produce sound.">ⓘ</button>
+        </label>
       </div>
 
-      <div class="option-category">
-        <h3>🎹 Tracks</h3>
-        <div class="option-list">
-          <label>
-            <input type="checkbox" id="allTracks" checked>
-            <span>Include all tracks</span>
-            <button type="button" class="option-info" data-info="Include every track from the original MIDI file.">ⓘ</button>
-          </label>
+      <h3>Tracks</h3>
+      <div class="option-list">
+        <label>
+          <input type="checkbox" id="allTracks" checked>
+          <span>All tracks</span>
+          <button type="button" class="option-info" data-info="Include all MIDI tracks in the exported TXT.">ⓘ</button>
+        </label>
 
-          <label>
-            <input type="checkbox" id="removeEmpty">
-            <span>Remove empty tracks</span>
-            <button type="button" class="option-info" data-info="Exclude tracks that contain no notes.">ⓘ</button>
-          </label>
+        <label>
+          <input type="checkbox" id="removeEmpty">
+          <span>Remove empty tracks</span>
+          <button type="button" class="option-info" data-info="Skip tracks that contain no notes.">ⓘ</button>
+        </label>
 
-          <label>
-            <input type="checkbox" id="mergeTracks">
-            <span>Merge tracks</span>
-            <button type="button" class="option-info" data-info="Combine the MIDI tracks into a single track.">ⓘ</button>
-          </label>
+        <label>
+          <input type="checkbox" id="mergeTracks">
+          <span>Merge tracks</span>
+          <button type="button" class="option-info" data-info="Combine notes from different tracks into one output.">ⓘ</button>
+        </label>
 
-          <label>
-            <input type="checkbox" id="ignorePercussion">
-            <span>Ignore percussion</span>
-            <button type="button" class="option-info" data-info="Exclude percussion tracks from the export.">ⓘ</button>
-          </label>
-
-          <label>
-            <input type="checkbox" id="individualTracks">
-            <span>Export individual tracks</span>
-            <button type="button" class="option-info" data-info="Export each MIDI track as a separate TXT file.">ⓘ</button>
-          </label>
-        </div>
+        <label>
+          <input type="checkbox" id="ignorePercussion">
+          <span>Ignore percussion</span>
+          <button type="button" class="option-info" data-info="Exclude percussion notes from the exported TXT.">ⓘ</button>
+        </label>
       </div>
 
-      <div class="option-category">
-        <h3>⚙️ MIDI Events</h3>
-        <div class="option-list">
-          <label>
-            <input type="checkbox" id="includeEvents">
-            <span>Include MIDI events</span>
-            <button type="button" class="option-info" data-info="Include supported MIDI events in the exported TXT.">ⓘ</button>
-          </label>
+      <h3>MIDI Events</h3>
+      <div class="option-list">
+        <label>
+          <input type="checkbox" id="includeEvents">
+          <span>Include MIDI events</span>
+          <button type="button" class="option-info" data-info="Include supported MIDI events in the exported TXT.">ⓘ</button>
+        </label>
 
-          <label>
-            <input type="checkbox" id="preserveTempo" checked>
-            <span>Preserve original tempo</span>
-            <button type="button" class="option-info" data-info="Keep the original tempo information from the MIDI file.">ⓘ</button>
-          </label>
+        <label>
+          <input type="checkbox" id="preserveTempo" checked>
+          <span>Preserve tempo</span>
+          <button type="button" class="option-info" data-info="Keep tempo information from the original MIDI file.">ⓘ</button>
+        </label>
 
-          <label>
-            <input type="checkbox" id="programChanges">
-            <span>Include program changes</span>
-            <button type="button" class="option-info" data-info="Include events that change the MIDI instrument.">ⓘ</button>
-          </label>
-        </div>
+        <label>
+          <input type="checkbox" id="programChanges">
+          <span>Program changes</span>
+          <button type="button" class="option-info" data-info="Include instrument program change events.">ⓘ</button>
+        </label>
       </div>
 
-      <div class="option-category">
-        <h3>🚀 Optimization</h3>
-        <div class="option-list">
-          <label>
-            <input type="checkbox" id="optimizeLargeMidi">
-            <span>Optimize for large MIDI</span>
-            <button type="button" class="option-info" data-info="Improve processing performance without removing notes.">ⓘ</button>
-          </label>
+      <h3>Optimization</h3>
+      <div class="option-list">
+        <label>
+          <input type="checkbox" id="optimizeLargeMidi">
+          <span>Optimize for large MIDI</span>
+          <button type="button" class="option-info" data-info="Improve processing performance for large MIDI files without intentionally removing notes.">ⓘ</button>
+        </label>
 
-          <label>
-            <input type="checkbox" id="ultraOptimize">
-            <span>Ultra Optimize</span>
-            <button type="button" class="option-info" data-info="Reduce the number of notes to lower processing demands. This may remove notes.">ⓘ</button>
-          </label>
-        </div>
+        <label>
+          <input type="checkbox" id="ultraOptimize">
+          <span>Ultra Optimize</span>
+          <button type="button" class="option-info" data-info="Use stronger optimization that may reduce the number of notes.">ⓘ</button>
+        </label>
       </div>
     </section>
 
-    <button id="convertButton">CONVERT TO TXT</button>
-
-    <section id="resultSection" class="result-section" hidden>
-      <div class="result-header">
-        <h2>Generated TXT</h2>
-        <button id="downloadButton" title="Download TXT">↓</button>
-      </div>
-      <pre id="txtPreview"></pre>
-    </section>
+    <button id="convertButton" type="button">CONVERT TO TXT</button>
 
     <p id="status">Waiting for MIDI file...</p>
+
+    <section id="resultSection" hidden>
+      <h2>Generated TXT</h2>
+      <pre id="txtPreview"></pre>
+      <button id="downloadButton" type="button">Download TXT</button>
+    </section>
   </main>
 
+  <!-- ABOUT MODAL -->
   <div id="aboutModal" hidden>
     <div class="about-content">
-      <button id="closeAbout">✕</button>
+      <button id="closeAbout" type="button">✕</button>
       <h2>About / Info</h2>
-      <p>This is a MIDI converter for a Scratch project.</p>
-      <p>Link: <a href="https://scratch.mit.edu/projects/1445762466/" target="_blank">Scratch Project</a></p>
+      <p>sMIDI CONVERTER</p>
+      <p>Convert MIDI files into TXT format for Scratch.</p>
+    </div>
+  </div>
+
+  <!-- OPTION INFO MODAL -->
+  <div id="optionInfoModal" hidden>
+    <div class="about-content">
+      <button id="closeOptionInfo" type="button">✕</button>
+      <h2 id="optionInfoTitle">Option Info</h2>
+      <p id="optionInfoText"></p>
     </div>
   </div>
 
   <script src="https://unpkg.com/@tonejs/midi"></script>
   <script src="script.js"></script>
+
 </body>
 </html>
