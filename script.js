@@ -68,6 +68,16 @@ aboutModal.addEventListener("click", (event) => {
   }
 });
 
+// Option Info
+document.querySelectorAll(".option-info").forEach((button) => {
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    alert(button.dataset.info);
+  });
+});
+
 // Download generated TXT
 downloadButton.addEventListener("click", () => {
   if (!generatedText) return;
@@ -155,21 +165,21 @@ convertButton.addEventListener("click", () => {
       }
     }
 
-  // Display generated TXT
-generatedText = output.join("\n");
-generatedFilename = customName + ".txt";
+    // Display generated TXT
+    generatedText = output.join("\n");
+    generatedFilename = customName + ".txt";
 
-txtPreview.textContent = generatedText;
-resultSection.hidden = false;
+    txtPreview.textContent = generatedText;
+    resultSection.hidden = false;
 
-// Temporary button message
-convertButton.textContent = "generated! check below";
+    // Temporary button message
+    convertButton.textContent = "generated! check below";
 
-setTimeout(() => {
-  convertButton.textContent = "CONVERT TO TXT";
-}, 2000);
+    setTimeout(() => {
+      convertButton.textContent = "CONVERT TO TXT";
+    }, 2000);
 
-status.textContent = "TXT generated successfully!";
+    status.textContent = "TXT generated successfully!";
 
   } catch (error) {
     status.textContent = "Conversion failed.";
@@ -177,9 +187,10 @@ status.textContent = "TXT generated successfully!";
   }
 });
 
-// Close About
+// Close About with Escape
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     aboutModal.hidden = true;
   }
 });
+
