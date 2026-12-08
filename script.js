@@ -7,6 +7,12 @@ const status = document.getElementById("status");
 const infoButton = document.getElementById("infoButton");
 const aboutModal = document.getElementById("aboutModal");
 const closeAbout = document.getElementById("closeAbout");
+
+const optionInfoModal = document.getElementById("optionInfoModal");
+const closeOptionInfo = document.getElementById("closeOptionInfo");
+const optionInfoTitle = document.getElementById("optionInfoTitle");
+const optionInfoText = document.getElementById("optionInfoText");
+
 const convertButton = document.getElementById("convertButton");
 const txtPreview = document.getElementById("txtPreview");
 const resultSection = document.getElementById("resultSection");
@@ -18,10 +24,16 @@ let generatedFilename = "";
 let selectedMidi = null;
 let midiData = null;
 
-// Select MIDI
+// =========================
+// SELECT MIDI
+// =========================
+
 midiInput.addEventListener("change", async () => {
   selectedMidi = midiInput.files[0] || null;
   midiData = null;
+
+  resultSection.hidden = true;
+  generatedText = "";
 
   if (!selectedMidi) {
     fileName.textContent = "No file selected";
@@ -53,7 +65,10 @@ midiInput.addEventListener("change", async () => {
   }
 });
 
-// About / Info
+// =========================
+// ABOUT / INFO
+// =========================
+
 infoButton.addEventListener("click", () => {
   aboutModal.hidden = false;
 });
@@ -68,17 +83,39 @@ aboutModal.addEventListener("click", (event) => {
   }
 });
 
-// Option Info
+// =========================
+// OPTION INFO
+// =========================
+
 document.querySelectorAll(".option-info").forEach((button) => {
   button.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
 
-    alert(button.dataset.info);
+    const label = button.closest("label");
+    const optionName = label.querySelector("span").textContent;
+
+    optionInfoTitle.textContent = optionName;
+    optionInfoText.textContent = button.dataset.info;
+
+    optionInfoModal.hidden = false;
   });
 });
 
-// Download generated TXT
+closeOptionInfo.addEventListener("click", () => {
+  optionInfoModal.hidden = true;
+});
+
+optionInfoModal.addEventListener("click", (event) => {
+  if (event.target === optionInfoModal) {
+    optionInfoModal.hidden = true;
+  }
+});
+
+// =========================
+// DOWNLOAD TXT
+// =========================
+
 downloadButton.addEventListener("click", () => {
   if (!generatedText) return;
 
@@ -99,7 +136,10 @@ downloadButton.addEventListener("click", () => {
   }, 1000);
 });
 
-// Convert MIDI to TXT
+// =========================
+// CONVERT MIDI TO TXT
+// =========================
+
 convertButton.addEventListener("click", () => {
   if (!midiData) {
     status.textContent = "Please select a valid MIDI file!";
@@ -129,7 +169,7 @@ convertButton.addEventListener("click", () => {
     const tempos = midiData.header.tempos;
     const bpm = tempos.length > 0 ? tempos[0].bpm : 120;
 
-    // TXT header
+    // TXT HEADER
     const output = [
       customName,
       bpm,
@@ -139,7 +179,7 @@ convertButton.addEventListener("click", () => {
       ticksPerBeat
     ];
 
-    // Note data
+    // NOTE DATA
     for (const track of tracks) {
       const instrument = track.instrument.number;
       const channel = track.channel + 1;
@@ -165,15 +205,14 @@ convertButton.addEventListener("click", () => {
       }
     }
 
-    // Display generated TXT
+    // DISPLAY GENERATED TXT
     generatedText = output.join("\n");
     generatedFilename = customName + ".txt";
 
     txtPreview.textContent = generatedText;
     resultSection.hidden = false;
 
-    // Temporary button message
-    convertButton.textContent = "generated! check below";
+    convertButton.textContent = "GENERATED! CHECK BELOW";
 
     setTimeout(() => {
       convertButton.textContent = "CONVERT TO TXT";
@@ -187,10 +226,13 @@ convertButton.addEventListener("click", () => {
   }
 });
 
-// Close About with Escape
+// =========================
+// CLOSE MODALS WITH ESCAPE
+// =========================
+
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     aboutModal.hidden = true;
+    optionInfoModal.hidden = true;
   }
 });
-
