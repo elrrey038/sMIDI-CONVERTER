@@ -118,7 +118,6 @@ input[type="file"]::file-selector-button:hover {
    MIDI NAME
 ========================= */
 
-#midiname,
 #midiName {
   display: block;
   width: 100%;
@@ -158,22 +157,51 @@ label[for="midiName"] {
    OPTIONS
 ========================= */
 
-.options-section label {
+.option-category {
+  margin-bottom: 25px;
+}
+
+.option-category:last-child {
+  margin-bottom: 0;
+}
+
+.option-category h3 {
+  color: #aaa4d9;
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #303449;
+}
+
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.option-list label {
   display: flex;
   align-items: center;
   gap: 11px;
-  margin: 16px 0;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  margin: 0;
+  border-radius: 7px;
   cursor: pointer;
   color: #d2d5e2;
   font-size: 14px;
-  transition: color 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 
-.options-section label:hover {
+.option-list label:hover {
+  background: #25293a;
   color: white;
 }
 
 input[type="checkbox"] {
+  flex-shrink: 0;
   width: 17px;
   height: 17px;
   accent-color: #8975ff;
@@ -281,42 +309,9 @@ button {
 }
 
 /* =========================
-   ANIMATIONS
+   RESULT PREVIEW
 ========================= */
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.97);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 480px) {
-  header {
-    padding: 16px;
-  }
-
-  header h1 {
-    font-size: 19px;
-  }
-
-  main {
-    margin: 24px auto;
-  }
-
-  section {
-    padding: 19px;
-  }
-}
 .result-section {
   margin-top: 25px;
   padding: 18px;
@@ -368,3 +363,42 @@ button {
   font-size: 13px;
   text-align: left;
 }
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  header {
+    padding: 16px;
+  }
+
+  header h1 {
+    font-size: 19px;
+  }
+
+  main {
+    margin: 24px auto;
+  }
+
+  section {
+    padding: 19px;
+  }
+}
+
