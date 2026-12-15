@@ -14,9 +14,9 @@ const optionInfoTitle = document.getElementById("optionInfoTitle");
 const optionInfoText = document.getElementById("optionInfoText");
 
 const convertButton = document.getElementById("convertButton");
-const txtPreview = document.getElementById("txtPreview");
 const resultSection = document.getElementById("resultSection");
-const downloadButton = document.getElementById("downloadButton");
+const listDownloads = document.getElementById("listDownloads");
+const downloadAllButton = document.getElementById("downloadAllButton");
 
 // VOLUME
 const customVolume = document.getElementById("customVolume");
@@ -28,17 +28,19 @@ const includeEvents = document.getElementById("includeEvents");
 const preserveTempo = document.getElementById("preserveTempo");
 const programChanges = document.getElementById("programChanges");
 
-let generatedText = "";
-let generatedFilename = "";
-
 let selectedMidi = null;
 let midiData = null;
+
+let generatedLists = [];
+let generatedFilename = "";
+
+const MAX_LIST_ELEMENTS = 200000;
+const RECORDS_PER_ELEMENT = 8;
 
 // =========================
 // INITIAL SETTINGS
 // =========================
 
-// Preserve Tempo was checked by default previously.
 preserveTempo.checked = true;
 
 // =========================
@@ -77,6 +79,14 @@ includeEvents.addEventListener("change", updateEventOptions);
 updateEventOptions();
 
 // =========================
+// FILE NAME
+// =========================
+
+function safeFilename(name) {
+  return name.replace(/[<>:"/\\|?*]/g, "_").trim() || "MIDI";
+}
+
+// =========================
 // SELECT MIDI
 // =========================
 
@@ -84,8 +94,9 @@ midiInput.addEventListener("change", async () => {
   selectedMidi = midiInput.files[0] || null;
   midiData = null;
 
+  generatedLists = [];
+  listDownloads.innerHTML = "";
   resultSection.hidden = true;
-  generatedText = "";
 
   if (!selectedMidi) {
     fileName.textContent = "No file selected";
@@ -165,14 +176,55 @@ optionInfoModal.addEventListener("click", (event) => {
 });
 
 // =========================
-// DOWNLOAD TXT
+// PACK RECORDS
 // =========================
 
-downloadButton.addEventListener("click", () => {
-  if (!generatedText) return;
+function packRecords(records) {
+  const elements = [];
 
+  for (let i = 0; i < records.length; i += RECORDS_PER_ELEMENT) {
+    const group = records.slice(i, i + RECORDS_PER_ELEMENT);
+
+    elements.push(group.join("{end}"));
+  }
+
+  return elements;
+}
+
+// =========================
+// SPLIT INTO SCRATCH LISTS
+// =========================
+
+function createDataLists(records) {
+  const packedElements = packRecords(records);
+  const lists = [];
+
+  for (
+    let i = 0;
+    i < packedElements.length;
+    i += MAX_LIST_ELEMENTS
+  ) {
+    const listNumber = lists.length + 1;
+
+    lists.push({
+      name: `MIDI-${listNumber}`,
+      elements: packedElements.slice(
+        i,
+        i + MAX_LIST_ELEMENTS
+      )
+    });
+  }
+
+  return lists;
+}
+
+// =========================
+// DOWNLOAD ONE LIST
+// =========================
+
+function downloadText(filename, content) {
   const blob = new Blob(
-    [generatedText],
+    [content],
     { type: "text/plain;charset=utf-8" }
   );
 
@@ -180,16 +232,108 @@ downloadButton.addEventListener("click", () => {
   const link = document.createElement("a");
 
   link.href = url;
-  link.download = generatedFilename;
+  link.download = filename;
+  document.body.appendChild(link);
   link.click();
+  link.remove();
 
   setTimeout(() => {
     URL.revokeObjectURL(url);
   }, 1000);
+}
+
+// =========================
+// DISPLAY GENERATED LISTS
+// =========================
+
+function displayLists() {
+  listDownloads.innerHTML = "";
+
+  for (const list of generatedLists) {
+    const section = document.createElement("section");
+    section.className = "generated-list";
+
+    const heading = document.createElement("h3");
+    heading.textContent = list.name;
+
+    const count = document.createElement("p");
+    count.textContent =
+      `${list.elements.length.toLocaleString()} elements`;
+
+    const downloadButton = document.createElement("button");
+    downloadButton.type = "button";
+    downloadButton.textContent = "Download";
+
+    downloadButton.addEventListener("click", () => {
+      downloadText(
+        `${list.name}_imported.txt`,
+        list.elements.join("\n")
+      );
+    });
+
+    section.appendChild(heading);
+    section.appendChild(count);
+    section.appendChild(downloadButton);
+
+    listDownloads.appendChild(section);
+  }
+}
+
+// =========================
+// DOWNLOAD ALL AS ZIP
+// =========================
+
+downloadAllButton.addEventListener("click", async () => {
+  if (generatedLists.length === 0) return;
+
+  if (typeof JSZip === "undefined") {
+    status.textContent = "ZIP library not loaded.";
+    return;
+  }
+
+  try {
+    downloadAllButton.disabled = true;
+    downloadAllButton.textContent = "Creating ZIP...";
+
+    const zip = new JSZip();
+
+    for (const list of generatedLists) {
+      zip.file(
+        `${list.name}_imported.txt`,
+        list.elements.join("\n")
+      );
+    }
+
+    const blob = await zip.generateAsync({
+      type: "blob"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = `${generatedFilename}_all_lists.zip`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 1000);
+
+    status.textContent = "ZIP generated successfully!";
+  } catch (error) {
+    status.textContent = "Could not create ZIP.";
+    console.error(error);
+  } finally {
+    downloadAllButton.disabled = false;
+    downloadAllButton.textContent = "Download All";
+  }
 });
 
 // =========================
-// CONVERT MIDI TO TXT
+// CONVERT MIDI TO TXT LISTS
 // =========================
 
 convertButton.addEventListener("click", () => {
@@ -208,19 +352,7 @@ convertButton.addEventListener("click", () => {
 
   try {
     const tracks = midiData.tracks;
-
-    const totalTracks = tracks.length;
-
-    const totalNotes = tracks.reduce(
-      (sum, track) => sum + track.notes.length,
-      0
-    );
-
-    const duration = midiData.duration;
-    const ticksPerBeat = midiData.header.ppq;
-
-    const tempos = midiData.header.tempos;
-    const bpm = tempos.length > 0 ? tempos[0].bpm : 120;
+    const noteRecords = [];
 
     // GENERAL VOLUME
     const volume = customVolume.checked
@@ -230,12 +362,77 @@ convertButton.addEventListener("click", () => {
     // EVENT SETTINGS
     const eventsEnabled = includeEvents.checked ? 1 : 0;
 
-    // Event rows will be implemented later.
+    // Event records are not implemented in this version.
     const totalEvents = 0;
 
-    // TXT HEADER
-    const output = [
-      customName,
+    // FILTER TRACKS AND COLLECT NOTES
+    for (const track of tracks) {
+      const instrument = track.instrument.number;
+      const channel = track.channel + 1;
+
+      // Piano only
+      if (document.getElementById("pianoOnly").checked) {
+        if (instrument !== 0) continue;
+      }
+
+      // Ignore percussion
+      if (document.getElementById("ignorePercussion").checked) {
+        if (track.channel === 9) continue;
+      }
+
+      // Remove empty tracks
+      if (
+        document.getElementById("removeEmpty").checked &&
+        track.notes.length === 0
+      ) {
+        continue;
+      }
+
+      for (const note of track.notes) {
+        const type = "NO";
+
+        const start = note.time;
+        const noteDuration = note.duration;
+
+        const velocity = Math.round(note.velocity * 127);
+
+        // Independent note volume
+        const noteVolume = 100;
+
+        const pan = 0;
+
+        const color = document.getElementById("noteColors").checked
+          ? 0
+          : 0;
+
+        const record = [
+          type,
+          note.midi,
+          start.toFixed(3),
+          noteDuration.toFixed(3),
+          velocity,
+          noteVolume,
+          instrument,
+          channel,
+          pan,
+          color
+        ].join(" ");
+
+        noteRecords.push(record);
+      }
+    }
+
+    // MIDI INFO
+    const tempos = midiData.header.tempos;
+    const bpm = tempos.length > 0 ? tempos[0].bpm : 120;
+
+    const totalTracks = tracks.length;
+    const totalNotes = noteRecords.length;
+    const duration = midiData.duration;
+    const ticksPerBeat = midiData.header.ppq;
+
+    const infoElements = [
+      safeFilename(customName),
       bpm,
       totalTracks,
       totalNotes,
@@ -244,49 +441,24 @@ convertButton.addEventListener("click", () => {
       eventsEnabled,
       totalEvents,
       volume
+    ].map(String);
+
+    // CREATE DATA LISTS
+    const dataLists = createDataLists(noteRecords);
+
+    generatedLists = [
+      {
+        name: "MIDI-INFO",
+        elements: infoElements
+      },
+      ...dataLists
     ];
 
-    // NOTE DATA
-    for (const track of tracks) {
-      const instrument = track.instrument.number;
-      const channel = track.channel + 1;
+    generatedFilename = safeFilename(customName);
 
-      for (const note of track.notes) {
-        const type = 1;
+    // DISPLAY LIST NAMES AND COUNTS
+    displayLists();
 
-        const start = note.time;
-        const duration = note.duration;
-
-        const velocity = Math.round(note.velocity * 127);
-
-        // Independent note volume.
-        // Default value until a separate MIDI-to-Scratch
-        // volume mapping is defined.
-        const noteVolume = 100;
-
-        const pan = 0;
-        const color = 0;
-
-        output.push([
-          type,
-          note.midi,
-          start.toFixed(3),
-          duration.toFixed(3),
-          velocity,
-          noteVolume,
-          instrument,
-          channel,
-          pan,
-          color
-        ].join(" "));
-      }
-    }
-
-    // DISPLAY GENERATED TXT
-    generatedText = output.join("\n");
-    generatedFilename = customName + ".txt";
-
-    txtPreview.textContent = generatedText;
     resultSection.hidden = false;
 
     convertButton.textContent = "GENERATED! CHECK BELOW";
@@ -295,7 +467,8 @@ convertButton.addEventListener("click", () => {
       convertButton.textContent = "CONVERT TO TXT";
     }, 2000);
 
-    status.textContent = "TXT generated successfully!";
+    status.textContent =
+      `Generated ${generatedLists.length} lists successfully!`;
 
   } catch (error) {
     status.textContent = "Conversion failed.";
