@@ -141,8 +141,14 @@
 
     <section id="resultSection" hidden>
       <h2>Generated TXT</h2>
-      <pre id="txtPreview"></pre>
-      <button id="downloadButton" type="button">Download TXT</button>
+
+      <div id="listDownloads">
+        <!-- Generated MIDI list sections will appear here. -->
+      </div>
+
+      <button id="downloadAllButton" type="button">
+        Download All
+      </button>
     </section>
   </main>
 
@@ -166,6 +172,7 @@
   </div>
 
   <script src="https://unpkg.com/@tonejs/midi"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script src="script.js"></script>
 
 </body>
