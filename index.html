@@ -50,6 +50,27 @@
         </label>
       </div>
 
+      <h3>Volume</h3>
+      <div class="option-list">
+        <label>
+          <input type="checkbox" id="customVolume">
+          <span>Custom Volume</span>
+        </label>
+      </div>
+
+      <div id="volumeControl">
+        <label for="volumeSlider">Volume: <span id="volumeValue">100</span></label>
+        <input
+          type="range"
+          id="volumeSlider"
+          min="0"
+          max="100"
+          step="1"
+          value="100"
+          disabled
+        >
+      </div>
+
       <h3>Tracks</h3>
       <div class="option-list">
         <label>
@@ -82,17 +103,17 @@
         <label>
           <input type="checkbox" id="includeEvents">
           <span>Include MIDI events</span>
-          <button type="button" class="option-info" data-info="Include supported MIDI events in the exported TXT.">ⓘ</button>
+          <button type="button" class="option-info" data-info="Enable MIDI event options and include supported events in the exported TXT.">ⓘ</button>
         </label>
 
         <label>
-          <input type="checkbox" id="preserveTempo" checked>
+          <input type="checkbox" id="preserveTempo" disabled>
           <span>Preserve tempo</span>
           <button type="button" class="option-info" data-info="Keep tempo information from the original MIDI file.">ⓘ</button>
         </label>
 
         <label>
-          <input type="checkbox" id="programChanges">
+          <input type="checkbox" id="programChanges" disabled>
           <span>Program changes</span>
           <button type="button" class="option-info" data-info="Include instrument program change events.">ⓘ</button>
         </label>
