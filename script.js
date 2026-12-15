@@ -35,7 +35,7 @@ let generatedLists = [];
 let generatedFilename = "";
 
 const MAX_LIST_ELEMENTS = 200000;
-const RECORDS_PER_ELEMENT = 8;
+const RECORDS_PER_ELEMENT = 4;
 
 // =========================
 // INITIAL SETTINGS
