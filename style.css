@@ -41,6 +41,12 @@ button:hover {
   transform: translateY(-1px);
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
 #infoButton {
   width: 30px;
   height: 30px;
@@ -168,6 +174,27 @@ input[type="checkbox"] {
 }
 
 /* =========================
+   VOLUME
+========================= */
+
+#volumeControl {
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: #111420;
+}
+
+#volumeControl label {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+
+#volumeSlider {
+  width: 100%;
+  accent-color: #8975ff;
+}
+
+/* =========================
    CONVERT BUTTON
 ========================= */
 
@@ -190,30 +217,68 @@ input[type="checkbox"] {
 }
 
 /* =========================
-   GENERATED TXT
+   GENERATED LISTS
 ========================= */
 
-#resultSection pre {
-  max-height: 350px;
-  overflow: auto;
-  padding: 15px;
-  border-radius: 8px;
-  background: #0c0e17;
-  color: #c7c9d8;
-  font-family: Consolas, monospace;
-  font-size: 12px;
-  white-space: pre;
+#resultSection {
+  margin-top: 22px;
 }
 
-#downloadButton {
+#listDownloads {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.generated-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
+  margin: 0;
+  border: 1px solid #353950;
+  border-radius: 9px;
+  background: #111420;
+}
+
+.generated-list h3 {
+  margin: 0;
+  color: #c4baff;
+  font-size: 15px;
+}
+
+.generated-list p {
+  flex: 1;
+  margin: 0;
+  color: #999db5;
+  font-size: 12px;
+}
+
+.generated-list button {
+  padding: 8px 13px;
+  font-size: 12px;
+}
+
+#downloadAllButton {
   width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  background: #6550d4;
+  font-size: 14px;
+}
+
+#downloadAllButton:hover {
+  background: #806cf0;
 }
 
 /* =========================
    ABOUT MODAL
 ========================= */
 
-#aboutModal {
+#aboutModal,
+#optionInfoModal {
   position: fixed;
   inset: 0;
   z-index: 10;
@@ -225,26 +290,7 @@ input[type="checkbox"] {
   backdrop-filter: blur(5px);
 }
 
-#aboutModal[hidden] {
-  display: none;
-}
-
-/* =========================
-   OPTION INFO MODAL
-========================= */
-
-#optionInfoModal {
-  position: fixed;
-  inset: 0;
-  z-index: 11;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: #080912cc;
-  backdrop-filter: blur(5px);
-}
-
+#aboutModal[hidden],
 #optionInfoModal[hidden] {
   display: none;
 }
@@ -302,5 +348,14 @@ input[type="checkbox"] {
 
   section {
     padding: 15px;
+  }
+
+  .generated-list {
+    gap: 8px;
+  }
+
+  .generated-list p {
+    flex-basis: 100%;
+    order: 3;
   }
 }
