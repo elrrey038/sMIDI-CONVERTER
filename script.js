@@ -185,7 +185,7 @@ function packRecords(records) {
   for (let i = 0; i < records.length; i += RECORDS_PER_ELEMENT) {
     const group = records.slice(i, i + RECORDS_PER_ELEMENT);
 
-    elements.push(group.join("{end}"));
+    elements.push(group.join(" {end} "));
   }
 
   return elements;
