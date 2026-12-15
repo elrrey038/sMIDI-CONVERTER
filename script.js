@@ -18,11 +18,63 @@ const txtPreview = document.getElementById("txtPreview");
 const resultSection = document.getElementById("resultSection");
 const downloadButton = document.getElementById("downloadButton");
 
+// VOLUME
+const customVolume = document.getElementById("customVolume");
+const volumeSlider = document.getElementById("volumeSlider");
+const volumeValue = document.getElementById("volumeValue");
+
+// MIDI EVENTS
+const includeEvents = document.getElementById("includeEvents");
+const preserveTempo = document.getElementById("preserveTempo");
+const programChanges = document.getElementById("programChanges");
+
 let generatedText = "";
 let generatedFilename = "";
 
 let selectedMidi = null;
 let midiData = null;
+
+// =========================
+// INITIAL SETTINGS
+// =========================
+
+// Preserve Tempo was checked by default previously.
+preserveTempo.checked = true;
+
+// =========================
+// CUSTOM VOLUME
+// =========================
+
+function updateVolumeControl() {
+  volumeSlider.disabled = !customVolume.checked;
+
+  volumeValue.textContent = customVolume.checked
+    ? volumeSlider.value
+    : "100";
+}
+
+customVolume.addEventListener("change", updateVolumeControl);
+
+volumeSlider.addEventListener("input", () => {
+  volumeValue.textContent = volumeSlider.value;
+});
+
+updateVolumeControl();
+
+// =========================
+// MIDI EVENTS
+// =========================
+
+function updateEventOptions() {
+  const enabled = includeEvents.checked;
+
+  preserveTempo.disabled = !enabled;
+  programChanges.disabled = !enabled;
+}
+
+includeEvents.addEventListener("change", updateEventOptions);
+
+updateEventOptions();
 
 // =========================
 // SELECT MIDI
@@ -160,7 +212,8 @@ convertButton.addEventListener("click", () => {
     const totalTracks = tracks.length;
 
     const totalNotes = tracks.reduce(
-      (sum, track) => sum + track.notes.length, 0
+      (sum, track) => sum + track.notes.length,
+      0
     );
 
     const duration = midiData.duration;
@@ -169,6 +222,17 @@ convertButton.addEventListener("click", () => {
     const tempos = midiData.header.tempos;
     const bpm = tempos.length > 0 ? tempos[0].bpm : 120;
 
+    // GENERAL VOLUME
+    const volume = customVolume.checked
+      ? Number(volumeSlider.value)
+      : 100;
+
+    // EVENT SETTINGS
+    const eventsEnabled = includeEvents.checked ? 1 : 0;
+
+    // Event rows will be implemented later.
+    const totalEvents = 0;
+
     // TXT HEADER
     const output = [
       customName,
@@ -176,7 +240,10 @@ convertButton.addEventListener("click", () => {
       totalTracks,
       totalNotes,
       duration.toFixed(3),
-      ticksPerBeat
+      ticksPerBeat,
+      eventsEnabled,
+      totalEvents,
+      volume
     ];
 
     // NOTE DATA
@@ -185,18 +252,28 @@ convertButton.addEventListener("click", () => {
       const channel = track.channel + 1;
 
       for (const note of track.notes) {
+        const type = 1;
+
         const start = note.time;
-        const long = note.duration;
+        const duration = note.duration;
+
         const velocity = Math.round(note.velocity * 127);
+
+        // Independent note volume.
+        // Default value until a separate MIDI-to-Scratch
+        // volume mapping is defined.
+        const noteVolume = 100;
 
         const pan = 0;
         const color = 0;
 
         output.push([
+          type,
           note.midi,
           start.toFixed(3),
-          long.toFixed(3),
+          duration.toFixed(3),
           velocity,
+          noteVolume,
           instrument,
           channel,
           pan,
